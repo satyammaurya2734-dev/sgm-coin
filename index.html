@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGM Coin — Digital Token Demo</title>
+<style>
+:root{--bg:#090b10;--panel:#121722;--panel2:#171e2b;--gold:#e8bd62;--gold2:#f5dc9a;--muted:#9aa5b5;--line:#293244;--green:#66d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#282039 0%,transparent 36%),var(--bg);color:#f5f6f8;font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px}.coin{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff0b8,#c58d2f 60%,#81531c);color:#17120a;font-weight:900;font-size:20px;box-shadow:0 0 30px #dba94b33}
+h1{font-size:20px;margin:0;letter-spacing:1.5px}.sub{color:var(--muted);font-size:12px}.pill{border:1px solid #4c422b;color:var(--gold2);border-radius:30px;padding:7px 12px;font-size:12px}
+.hero{background:linear-gradient(120deg,#1b2230,#171a24 65%,#30243a);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:700}.hero h2{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:10px 0}.hero p{color:var(--muted);max-width:540px}.bigcoin{justify-self:center;width:160px;height:160px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff4c8,#e2b34f 40%,#80521e 75%,#e9c36d);box-shadow:0 15px 50px #0008,inset 0 0 0 8px #fff2,inset 0 0 0 12px #6f4b1c;color:#211707;font-size:42px;font-weight:1000;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px}.stat span{font-size:12px;color:var(--gold)}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h3{margin:0 0 14px;font-size:17px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+input,select{width:100%;background:#0c111a;border:1px solid var(--line);border-radius:10px;padding:12px;color:#fff;font:inherit;outline:none}input:focus,select:focus{border-color:var(--gold)}
+button{background:linear-gradient(120deg,#f3d58d,#c9953d);color:#1c160a;border:0;border-radius:11px;padding:12px 16px;font-weight:800;cursor:pointer;width:100%}button:hover{filter:brightness(1.08)}button.secondary{background:#242d3c;color:#e8edf5;border:1px solid var(--line)}
+.notice{font-size:12px;color:var(--muted);margin-top:10px}.tx{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.tx:last-child{border:0}.tx small{display:block;color:var(--muted)}.positive{color:var(--green)}.negative{color:#f08b8b}.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.bigcoin{width:125px;height:125px;font-size:34px}.grid{grid-template-columns:1fr}.columns{grid-template-columns:1fr}.top{align-items:flex-start}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="coin">S</div><div><h1>SGM COIN</h1><div class="sub">DIGITAL TOKEN PROJECT</div></div></div><div class="pill">● DEMO MODE · NO REAL VALUE</div></header>
+<section class="hero"><div><div class="eyebrow">WELCOME TO THE SGM PROJECT</div><h2>One demo.<br><span style="color:var(--gold2)">Your token idea.</span></h2><p>Explore a sample token dashboard, simulate transfers between demo wallets, and review transaction history. This preview does not connect to a real blockchain or hold funds.</p></div><div class="bigcoin">SGM</div></section>
+<section class="grid">
+<div class="stat"><small>Wallet balance</small><strong id="balance">10,000 SGM</strong><span>DEMO WALLET</span></div>
+<div class="stat"><small>Demo total supply</small><strong>100,000,000</strong><span>SGM · SAMPLE CONFIG</span></div>
+<div class="stat"><small>Token symbol</small><strong>SGM</strong><span>SGM COIN</span></div>
+</section>
+<section class="columns">
+<div class="panel"><h3>↗ Send SGM (simulation)</h3>
+<div class="field"><label for="receiver">Recipient demo wallet</label><select id="receiver"><option>SGM Wallet 02</option><option>SGM Wallet 03</option><option>SGM Wallet 04</option></select></div>
+<div class="field"><label for="amount">Amount</label><input id="amount" type="number" min="0.000001" step="any" placeholder="e.g. 125"></div>
+<button id="send">Send demo transaction</button><p class="notice" id="message">This only changes the sample balance shown in this browser.</p></div>
+<div class="panel"><h3>◎ Project details</h3>
+<div class="tx"><div>Token name<small>SGM Coin</small></div><b>SGM</b></div>
+<div class="tx"><div>Network status<small>Not connected</small></div><b>Demo</b></div>
+<div class="tx"><div>Contract address<small>Not deployed</small></div><b>—</b></div>
+<div class="tx"><div>Wallet connection<small>No private keys requested</small></div><b>Off</b></div>
+<p class="notice">The included Solidity contract is a separate testnet learning example. The website preview is not connected to it.</p></div>
+</section>
+<section class="panel" style="margin-top:14px"><h3>▤ Recent demo transactions</h3><div id="history"><div class="tx"><div>Initial demo balance<small>SGM Demo Wallet</small></div><b class="positive">+10,000 SGM</b></div></div></section>
+<div class="footer">SGM COIN · Educational prototype only · No investment offer · No real transfers</div>
+</main>
+<script>
+let balance=10000;const balanceEl=document.getElementById('balance'),historyEl=document.getElementById('history'),message=document.getElementById('message');
+function fmt(n){return n.toLocaleString(undefined,{maximumFractionDigits:6})}
+document.getElementById('send').addEventListener('click',()=>{
+ const amount=Number(document.getElementById('amount').value),receiver=document.getElementById('receiver').value;
+ if(!Number.isFinite(amount)||amount<=0){message.textContent='Enter an amount greater than zero.';return}
+ if(amount>balance){message.textContent='Insufficient demo balance.';return}
+ balance-=amount;balanceEl.textContent=fmt(balance)+' SGM';
+ const row=document.createElement('div');row.className='tx';
+ const left=document.createElement('div');left.textContent='Sent to '+receiver;
+ const small=document.createElement('small');small.textContent=new Date().toLocaleString();left.appendChild(small);
+ const right=document.createElement('b');right.className='negative';right.textContent='−'+fmt(amount)+' SGM';
+ row.append(left,right);historyEl.prepend(row);
+ message.textContent='Demo transaction added. No blockchain transaction was made.';
+ document.getElementById('amount').value='';
+});
+</script></body></html>
